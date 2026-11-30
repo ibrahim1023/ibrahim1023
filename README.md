@@ -1,47 +1,89 @@
 # Ibrahim Arshad
 
-AI Systems Engineer building agent infrastructure, evaluation systems, and production-oriented AI tooling.
+AI Systems Engineer working across LLM inference, agent infrastructure and distributed systems.
 
-## Agent Runtime Reliability Lab
+I investigate how AI systems execute, scale and fail, using measured traces, reproducible experiments and explicit verification boundaries.
 
-[GitHub](https://github.com/ibrahim1023/agent-runtime-reliability-lab)
+[Portfolio](https://ibrahim1023.github.io/) · [Résumé](https://ibrahim1023.github.io/ibrahim-arshad-resume.pdf)
 
-An independent, AI-assisted lab using Deep Agents, LangChain and LangGraph to investigate what happens when an action commits, the process crashes, and the tool runs again.
+## Selected Work
 
-Scripted recovery experiments compare duplicate effects with receiver-side protection. Application reporting distinguishes confirmed completion, duplicates and outcomes that cannot be verified.
+### vLLM & Inference Engineering
 
-* Crash/resume experiments with protected and unprotected receivers
-* Approval, retry and request-budget behavior
-* Reviewed evidence, preserved failures and dependency-free verification
+Investigating mixed prefill/decode workloads and streaming stalls. Exercised **2,112 scheduler configurations with simulated outputs**, then measured **2,112 real GPU requests across 12 replays** on one RTX 3090 with stock vLLM 0.33.0 and pinned Qwen3-4B BF16.
 
-## SettleDiff
+In the November 24 burst workload, reducing the batch-token budget from 2,048 to 512 changed p95 request-maximum decode gap **308 → 110 ms**, long-prompt p95 TTFT **2.09 → 3.46 s**, and output throughput **716 → 699 tok/s**. A separate diagnostic aligned a **304 ms client pause** with a **291 ms engine-output interval**. This is a stock-tuning trade-off from one matched round. It establishes neither a novel scheduler nor an unconditional improvement.
 
-[GitHub](https://github.com/ibrahim1023/SettleDiff)
+- [Merged vLLM PR #39169](https://github.com/vllm-project/vllm/pull/39169) aligns GDN prefill warmup with the real prefill path.
+- [Open vLLM PR #70785](https://github.com/vllm-project/vllm/pull/70785) refreshes pipeline-parallel prefill estimates after prefix-cache invalidation. Status checked November 30, 2026.
+- [InferenceBench](https://github.com/ibrahim1023/inference-bench) measures single-stream inference on Apple M4 Pro. The [MLX report](https://github.com/ibrahim1023/inference-bench/blob/main/report.md) records median TTFT of 156.68 ms at 128 prompt tokens and 2,352.46 ms at 2,048, with three measured runs per workload.
+- [Case study and saved measurements](https://ibrahim1023.github.io/projects/inference/)
 
-A live purchase verification system for agentic services.
+### [SettleDiff](https://github.com/ibrahim1023/SettleDiff)
 
-SettleDiff executes real paid requests against marketplace services, captures execution evidence, uses Context.dev for external web evidence, and uses Hyperfusion to explain and interpret the resulting run.
+Transaction forensics for agent purchases. Binds authorized terms, checks provider evidence and available independent settlement observations, and assigns deterministic verdicts. Ambiguous payment outcomes retain uncertainty and block blind retries.
 
-* Real paid service execution
-* Context.dev-backed external evidence
-* Hyperfusion-powered analysis and explanation
-* Deterministic verification and replay protection
-* Explicit handling of ambiguous and unverifiable outcomes
+### [Vault Steward](https://github.com/ibrahim1023/vault-steward)
 
-## Vault Steward
-
-[GitHub](https://github.com/ibrahim1023/vault-steward)
-
-A local-first Obsidian plugin that continuously checks the integrity of a user's knowledge base.
-
-Specialized agents inspect vault content for contradictions, stale notes, duplicate entities, broken references, orphaned tasks, schema violations, and unresolved decisions, with Hyperfusion used for higher-level reasoning and explanations.
-
-* Published Obsidian plugin
-* Local-first vault analysis
-* Multi-agent integrity checks
-* Hyperfusion-powered reasoning
-* User-owned data remains under user control
+A local-first Obsidian plugin that finds integrity issues, previews exact repairs and requires approval before changes. Revision checks protect concurrent edits. [580 downloads on Obsidian](https://community.obsidian.md/plugins/vault-steward), checked November 30, 2026.
 
 ---
 
-[GitHub](https://github.com/ibrahim1023) · [LinkedIn](https://www.linkedin.com/in/ibrahim-arshad-23355a166/) · [Medium](https://medium.com/@ibrahim.a.motiwala)
+## Open Source Contributions
+
+### Selected Open Source Work
+
+My open-source work spans AI infrastructure, vector databases, agent frameworks, blockchain clients, protocol tooling, and distributed systems.
+
+<!-- PRS:START -->
+
+- [Closed] [#5461](https://github.com/crewAIInc/crewAI/pull/5461) fix(converter): fall back on invalid JSON-like partial matches in `crewAIInc/crewAI`
+- [Closed] [#21386](https://github.com/run-llama/llama_index/pull/21386) fix(azureaisearch): preserve falsy metadata values in index mapping in `run-llama/llama_index`
+- [Open] [#242](https://github.com/0xsoniclabs/aida/pull/242) fix(executor): release substate iterator on early exit in `0xsoniclabs/aida`
+- [Closed] [#21336](https://github.com/run-llama/llama_index/pull/21336) fix(elasticsearch): split sync and async store paths in `run-llama/llama_index`
+- [Merged] [#2331](https://github.com/langchain-ai/langgraphjs/pull/2331) fix(langgraph): handle null thread checkpoint in RemoteGraph.getState in `langchain-ai/langgraphjs`
+- [Closed] [#3996](https://github.com/alloy-rs/alloy/pull/3996) fix(provider): poll receipts while waiting for confirmations in `alloy-rs/alloy`
+- [Closed] [#24337](https://github.com/paradigmxyz/reth/pull/24337) fix(download): avoid checksum scan during resume startup in `paradigmxyz/reth`
+- [Closed] [#8957](https://github.com/qdrant/qdrant/pull/8957) Fix 8935 match except dev in `qdrant/qdrant`
+- [Closed] [#6535](https://github.com/graphprotocol/graph-node/pull/6535) fix(ethereum): handle trace_filter traces missing result.output via c… in `graphprotocol/graph-node`
+- [Merged] [#39169](https://github.com/vllm-project/vllm/pull/39169) fix(gdn): Align prefill warmup with real prefill path in `vllm-project/vllm`
+
+<!-- PRS:END -->
+---
+
+## Technical Writing
+
+### AI Systems and Reliability
+
+<!-- MEDIUM:START -->
+
+- [AI Coding Agents Need Evidence, Not Confidence](https://medium.com/@ibrahim.a.motiwala/ai-coding-agents-need-evidence-not-confidence-7b398a48a0ec) - May 14, 2026
+- [CI Failures Are Not Text Problems. They Are Execution Problems.](https://medium.com/@ibrahim.a.motiwala/ci-failures-are-not-text-problems-they-are-execution-problems-e8ab5db074cd) - May 11, 2026
+- [From Math to Code: Building Logistic Regression from Scratch (Binary Classification Example)](https://medium.com/@ibrahim.a.motiwala/from-math-to-code-building-logistic-regression-from-scratch-binary-classification-example-b5e51dd9e05b) - September 22, 2025
+- [From Math to Code: Building Linear Regression with Gradient Descent (Housing Prices Example)](https://medium.com/@ibrahim.a.motiwala/from-math-to-code-building-linear-regression-with-gradient-descent-housing-prices-example-9b98b58fb9db) - September 15, 2025
+- [Building a RAG System for Medical Information Retrieval](https://medium.com/@ibrahim.a.motiwala/building-a-rag-system-for-medical-information-retrieval-5f5e5afba705) - September 10, 2025
+
+<!-- MEDIUM:END -->
+
+Writing focus:
+
+- evaluation-first AI engineering
+- deterministic agent workflows
+- CI reliability and evidence-backed RCA
+- guardrails and validation in AI-assisted development
+
+---
+
+## Technical Areas
+
+- LLM inference, batching, KV caching, scheduler tracing and performance measurement
+- Agent infrastructure, evidence validation, evaluation and controlled execution
+- Distributed backends, event processing and infrastructure reliability
+- Python, Rust, TypeScript, SQL and protocol tooling
+
+## Contact
+
+- [GitHub](https://github.com/ibrahim1023)
+- [LinkedIn](https://www.linkedin.com/in/ibrahim-arshad-23355a166/)
+- [Medium](https://medium.com/@ibrahim.a.motiwala)
+- [X](https://x.com/ibrahim__)
