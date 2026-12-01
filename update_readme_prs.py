@@ -15,6 +15,7 @@ Expected markers in the README:
 from __future__ import annotations
 
 import argparse
+import calendar
 import html
 import json
 import os
@@ -164,18 +165,28 @@ def github_get(
         raise SystemExit(f"Could not reach GitHub API: {exc}") from exc
 
 
+def six_month_cutoff(now: datetime | None = None) -> datetime:
+    """Return the same UTC calendar day six months ago, clamped to month end."""
+    now = now or datetime.now(timezone.utc)
+    year, month_index = divmod(now.year * 12 + now.month - 1 - 6, 12)
+    month = month_index + 1
+    day = min(now.day, calendar.monthrange(year, month)[1])
+    return now.replace(year=year, month=month, day=day)
+
+
 def fetch_search_prs(
     user: str,
     state_filter: str,
     limit: int,
     token: str | None,
 ) -> list[PullRequest]:
+    cutoff = six_month_cutoff()
     state_label = "Merged" if state_filter == "is:merged" else "Open"
     response = github_get(
         "/search/issues",
         token,
         query={
-            "q": f"type:pr author:{user} {state_filter} sort:updated-desc",
+            "q": f"type:pr author:{user} {state_filter} created:>={cutoff:%Y-%m-%d} sort:updated-desc",
             "sort": "updated",
             "order": "desc",
             "per_page": min(max(limit * 5, 30), 100),
@@ -194,6 +205,7 @@ def fetch_search_prs(
             merged_at=pr.get("closed_at") if state_filter == "is:merged" else None,
         )
         for pr in items
+        if parse_github_timestamp(pr["created_at"]) >= cutoff
     ]
 
 
