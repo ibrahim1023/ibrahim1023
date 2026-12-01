@@ -37,16 +37,16 @@ My open-source work spans AI infrastructure, vector databases, agent frameworks,
 
 <!-- PRS:START -->
 
-- [Closed] [#5461](https://github.com/crewAIInc/crewAI/pull/5461) fix(converter): fall back on invalid JSON-like partial matches in `crewAIInc/crewAI`
-- [Closed] [#21386](https://github.com/run-llama/llama_index/pull/21386) fix(azureaisearch): preserve falsy metadata values in index mapping in `run-llama/llama_index`
+- [Open] [#70785](https://github.com/vllm-project/vllm/pull/70785) [Bugfix][Core] Refresh PP prefill estimates after prefix-cache invalidation in `vllm-project/vllm`
 - [Open] [#242](https://github.com/0xsoniclabs/aida/pull/242) fix(executor): release substate iterator on early exit in `0xsoniclabs/aida`
-- [Closed] [#21336](https://github.com/run-llama/llama_index/pull/21336) fix(elasticsearch): split sync and async store paths in `run-llama/llama_index`
 - [Merged] [#2331](https://github.com/langchain-ai/langgraphjs/pull/2331) fix(langgraph): handle null thread checkpoint in RemoteGraph.getState in `langchain-ai/langgraphjs`
-- [Closed] [#3996](https://github.com/alloy-rs/alloy/pull/3996) fix(provider): poll receipts while waiting for confirmations in `alloy-rs/alloy`
-- [Closed] [#24337](https://github.com/paradigmxyz/reth/pull/24337) fix(download): avoid checksum scan during resume startup in `paradigmxyz/reth`
-- [Closed] [#8957](https://github.com/qdrant/qdrant/pull/8957) Fix 8935 match except dev in `qdrant/qdrant`
-- [Closed] [#6535](https://github.com/graphprotocol/graph-node/pull/6535) fix(ethereum): handle trace_filter traces missing result.output via c… in `graphprotocol/graph-node`
 - [Merged] [#39169](https://github.com/vllm-project/vllm/pull/39169) fix(gdn): Align prefill warmup with real prefill path in `vllm-project/vllm`
+- [Open] [#10](https://github.com/logos-co/logos-lez-rln/pull/10) Fix #9: update guest code for current `nssa_core` program API in `logos-co/logos-lez-rln`
+- [Merged] [#2](https://github.com/ondecentral/Lucia-SDK-Experimental/pull/2) Add Get metamask address after connection in `ondecentral/Lucia-SDK-Experimental`
+- [Merged] [#21](https://github.com/Fantom-foundation/Artion-Contracts/pull/21) Update return minBid in `Fantom-foundation/Artion-Contracts`
+- [Merged] [#24](https://github.com/Fantom-foundation/Artion-Contracts/pull/24) Update hardhat config in `Fantom-foundation/Artion-Contracts`
+- [Merged] [#7](https://github.com/ondecentral/Lucia-SDK-Experimental/pull/7) Add network chainId in `ondecentral/Lucia-SDK-Experimental`
+- [Merged] [#6](https://github.com/ondecentral/Lucia-SDK-Experimental/pull/6) Add Send Network Chain ID to API in `ondecentral/Lucia-SDK-Experimental`
 
 <!-- PRS:END -->
 ---
@@ -57,11 +57,11 @@ My open-source work spans AI infrastructure, vector databases, agent frameworks,
 
 <!-- MEDIUM:START -->
 
+- [AI Should Not Audit Smart Contracts. It Should Help Build Evidence.](https://medium.com/@ibrahim.a.motiwala/ai-should-not-audit-smart-contracts-it-should-help-build-evidence-7f095b691f05) - June 9, 2026
 - [AI Coding Agents Need Evidence, Not Confidence](https://medium.com/@ibrahim.a.motiwala/ai-coding-agents-need-evidence-not-confidence-7b398a48a0ec) - May 14, 2026
 - [CI Failures Are Not Text Problems. They Are Execution Problems.](https://medium.com/@ibrahim.a.motiwala/ci-failures-are-not-text-problems-they-are-execution-problems-e8ab5db074cd) - May 11, 2026
 - [From Math to Code: Building Logistic Regression from Scratch (Binary Classification Example)](https://medium.com/@ibrahim.a.motiwala/from-math-to-code-building-logistic-regression-from-scratch-binary-classification-example-b5e51dd9e05b) - September 22, 2025
 - [From Math to Code: Building Linear Regression with Gradient Descent (Housing Prices Example)](https://medium.com/@ibrahim.a.motiwala/from-math-to-code-building-linear-regression-with-gradient-descent-housing-prices-example-9b98b58fb9db) - September 15, 2025
-- [Building a RAG System for Medical Information Retrieval](https://medium.com/@ibrahim.a.motiwala/building-a-rag-system-for-medical-information-retrieval-5f5e5afba705) - September 10, 2025
 
 <!-- MEDIUM:END -->
 
