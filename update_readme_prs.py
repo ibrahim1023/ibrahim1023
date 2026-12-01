@@ -165,10 +165,10 @@ def github_get(
         raise SystemExit(f"Could not reach GitHub API: {exc}") from exc
 
 
-def six_month_cutoff(now: datetime | None = None) -> datetime:
-    """Return the same UTC calendar day six months ago, clamped to month end."""
+def twelve_month_cutoff(now: datetime | None = None) -> datetime:
+    """Return the same UTC calendar day twelve months ago, clamped to month end."""
     now = now or datetime.now(timezone.utc)
-    year, month_index = divmod(now.year * 12 + now.month - 1 - 6, 12)
+    year, month_index = divmod(now.year * 12 + now.month - 1 - 12, 12)
     month = month_index + 1
     day = min(now.day, calendar.monthrange(year, month)[1])
     return now.replace(year=year, month=month, day=day)
@@ -180,7 +180,7 @@ def fetch_search_prs(
     limit: int,
     token: str | None,
 ) -> list[PullRequest]:
-    cutoff = six_month_cutoff()
+    cutoff = twelve_month_cutoff()
     state_label = "Merged" if state_filter == "is:merged" else "Open"
     response = github_get(
         "/search/issues",
