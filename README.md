@@ -39,14 +39,6 @@ My open-source work spans AI infrastructure, vector databases, agent frameworks,
 
 - [Open] [#70785](https://github.com/vllm-project/vllm/pull/70785) [Bugfix][Core] Refresh PP prefill estimates after prefix-cache invalidation in `vllm-project/vllm`
 - [Open] [#242](https://github.com/0xsoniclabs/aida/pull/242) fix(executor): release substate iterator on early exit in `0xsoniclabs/aida`
-- [Merged] [#2331](https://github.com/langchain-ai/langgraphjs/pull/2331) fix(langgraph): handle null thread checkpoint in RemoteGraph.getState in `langchain-ai/langgraphjs`
-- [Merged] [#39169](https://github.com/vllm-project/vllm/pull/39169) fix(gdn): Align prefill warmup with real prefill path in `vllm-project/vllm`
-- [Open] [#10](https://github.com/logos-co/logos-lez-rln/pull/10) Fix #9: update guest code for current `nssa_core` program API in `logos-co/logos-lez-rln`
-- [Merged] [#2](https://github.com/ondecentral/Lucia-SDK-Experimental/pull/2) Add Get metamask address after connection in `ondecentral/Lucia-SDK-Experimental`
-- [Merged] [#21](https://github.com/Fantom-foundation/Artion-Contracts/pull/21) Update return minBid in `Fantom-foundation/Artion-Contracts`
-- [Merged] [#24](https://github.com/Fantom-foundation/Artion-Contracts/pull/24) Update hardhat config in `Fantom-foundation/Artion-Contracts`
-- [Merged] [#7](https://github.com/ondecentral/Lucia-SDK-Experimental/pull/7) Add network chainId in `ondecentral/Lucia-SDK-Experimental`
-- [Merged] [#6](https://github.com/ondecentral/Lucia-SDK-Experimental/pull/6) Add Send Network Chain ID to API in `ondecentral/Lucia-SDK-Experimental`
 
 <!-- PRS:END -->
 ---
