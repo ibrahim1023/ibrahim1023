@@ -14,11 +14,6 @@ Investigating mixed prefill/decode workloads and streaming stalls. Exercised **2
 
 In the November 24 burst workload, reducing the batch-token budget from 2,048 to 512 changed p95 request-maximum decode gap **308 → 110 ms**, long-prompt p95 TTFT **2.09 → 3.46 s**, and output throughput **716 → 699 tok/s**. A separate diagnostic aligned a **304 ms client pause** with a **291 ms engine-output interval**. This is a stock-tuning trade-off from one matched round. It establishes neither a novel scheduler nor an unconditional improvement.
 
-- [Merged vLLM PR #39169](https://github.com/vllm-project/vllm/pull/39169) aligns GDN prefill warmup with the real prefill path.
-- [Open vLLM PR #70785](https://github.com/vllm-project/vllm/pull/70785) refreshes pipeline-parallel prefill estimates after prefix-cache invalidation. Status checked November 30, 2026.
-- [InferenceBench](https://github.com/ibrahim1023/inference-bench) measures single-stream inference on Apple M4 Pro. The [MLX report](https://github.com/ibrahim1023/inference-bench/blob/main/report.md) records median TTFT of 156.68 ms at 128 prompt tokens and 2,352.46 ms at 2,048, with three measured runs per workload.
-- [Case study and saved measurements](https://ibrahim1023.github.io/projects/inference/)
-
 ### [SettleDiff](https://github.com/ibrahim1023/SettleDiff)
 
 Transaction forensics for agent purchases. Binds authorized terms, checks provider evidence and available independent settlement observations, and assigns deterministic verdicts. Ambiguous payment outcomes retain uncertainty and block blind retries.
