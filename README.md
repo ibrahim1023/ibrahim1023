@@ -32,6 +32,7 @@ My open-source work spans AI infrastructure, vector databases, agent frameworks,
 
 <!-- PRS:START -->
 
+- [Open] [#77](https://github.com/airbnb/skipper/pull/77) fix: fill SQLite scheduler batches from the assigned partition in `airbnb/skipper`
 - [Open] [#68738](https://github.com/ray-project/ray/pull/68738) [Serve][LLM] Speed up complete prefix-tree edge matches in `ray-project/ray`
 - [Open] [#71049](https://github.com/vllm-project/vllm/pull/71049) [Bugfix][Core] Skip blocked grammars in PP prefill estimates in `vllm-project/vllm`
 - [Open] [#70785](https://github.com/vllm-project/vllm/pull/70785) [Bugfix][Core] Refresh PP prefill estimates after prefix-cache invalidation in `vllm-project/vllm`
