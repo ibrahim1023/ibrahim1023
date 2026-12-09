@@ -32,10 +32,11 @@ My open-source work spans AI infrastructure, vector databases, agent frameworks,
 
 <!-- PRS:START -->
 
-- [Open] [#68907](https://github.com/ray-project/ray/pull/68907) [Data] Reuse the BigQuery block write worker in `ray-project/ray`
-- [Open] [#77](https://github.com/airbnb/skipper/pull/77) fix: fill SQLite scheduler batches from the assigned partition in `airbnb/skipper`
-- [Open] [#71049](https://github.com/vllm-project/vllm/pull/71049) [Bugfix][Core] Skip blocked grammars in PP prefill estimates in `vllm-project/vllm`
 - [Open] [#70785](https://github.com/vllm-project/vllm/pull/70785) [Bugfix][Core] Refresh PP prefill estimates after prefix-cache invalidation in `vllm-project/vllm`
+- [Open] [#77](https://github.com/airbnb/skipper/pull/77) fix: fill SQLite scheduler batches from the assigned partition in `airbnb/skipper`
+- [Open] [#68907](https://github.com/ray-project/ray/pull/68907) [Data] Reuse the BigQuery block write worker in `ray-project/ray`
+- [Open] [#92](https://github.com/airbnb/skipper/pull/92) docs: distinguish partition failover from task lease expiry in `airbnb/skipper`
+- [Open] [#71049](https://github.com/vllm-project/vllm/pull/71049) [Bugfix][Core] Skip blocked grammars in PP prefill estimates in `vllm-project/vllm`
 - [Open] [#68738](https://github.com/ray-project/ray/pull/68738) [Serve][LLM] Speed up complete prefix-tree edge matches in `ray-project/ray`
 - [Open] [#242](https://github.com/0xsoniclabs/aida/pull/242) fix(executor): release substate iterator on early exit in `0xsoniclabs/aida`
 - [Merged] [#2331](https://github.com/langchain-ai/langgraphjs/pull/2331) fix(langgraph): handle null thread checkpoint in RemoteGraph.getState in `langchain-ai/langgraphjs`
