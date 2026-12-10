@@ -14,6 +14,8 @@ Investigating mixed prefill/decode workloads and streaming stalls. Exercised **2
 
 In the November 24 burst workload, reducing the batch-token budget from 2,048 to 512 changed p95 request-maximum decode gap **308 → 110 ms**, long-prompt p95 TTFT **2.09 → 3.46 s**, and output throughput **716 → 699 tok/s**. A separate diagnostic aligned a **304 ms client pause** with a **291 ms engine-output interval**. This is a stock-tuning trade-off from one matched round. It establishes neither a novel scheduler nor an unconditional improvement.
 
+**NIXL KV-cache contention.** Reproduced how a slow decoder can exhaust a shared prefiller’s KV blocks and stall a healthy decoder. In a controlled test on three RTX 3060s, a test-only admission cap reduced the healthy request’s median time to first token from **388 to 177 ms** under forced contention. Follow-up tests showed when the cap would delay other work, so I ruled it out as a default. [Case study and traces](https://ibrahim1023.github.io/projects/inference/nixl-contention.html) · [vLLM RFC #72414](https://github.com/vllm-project/vllm/issues/72414)
+
 ### [SettleDiff](https://github.com/ibrahim1023/SettleDiff)
 
 Transaction forensics for agent purchases. Binds authorized terms, checks provider evidence and available independent settlement observations, and assigns deterministic verdicts. Ambiguous payment outcomes retain uncertainty and block blind retries.
